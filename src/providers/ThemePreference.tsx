@@ -27,21 +27,19 @@ export function useTheme(): ThemeContextValue {
 
 /** Manages and persists the application's light/dark theme preference. */
 export const ThemePreference = ({ children }: ThemePreferenceProps) => {
-    const [currentTheme, setCurrentThemeState] = React.useState<Theme>('theme-light');
+    const [currentTheme, setCurrentThemeState] = React.useState<Theme>('theme-dark');
 
     React.useEffect(() => {
         const storageTheme = localStorage.getItem('theme');
         if (isTheme(storageTheme)) {
             setCurrentThemeState(storageTheme);
+            document.body.className = storageTheme;
         } else {
             localStorage.setItem('theme', 'theme-dark');
             setCurrentThemeState('theme-dark');
+            document.body.className = 'theme-dark';
         }
     }, []);
-
-    React.useEffect(() => {
-        document.body.className = currentTheme;
-    }, [currentTheme]);
 
     const setCurrentTheme: React.Dispatch<React.SetStateAction<Theme>> = React.useCallback((value) => {
         setCurrentThemeState((prev) => {
