@@ -1,3 +1,5 @@
+import type { StaticImageData } from 'next/image';
+
 export interface ExperienceDescription {
   first: string;
   second?: string;

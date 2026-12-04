@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import type { ExperienceItem } from '../../types/portfolio';
 import styles from './index.module.scss';
 
@@ -17,8 +17,8 @@ function ExpCompany({ textContent, logo }: ExpCompanyProps) {
           <Image
             src={logo}
             placeholder="blur"
-            width="75px"
-            height="75px"
+            width={75}
+            height={75}
             className={styles.companyLogo}
             alt={`${textContent.companyName} Logo`}
           />

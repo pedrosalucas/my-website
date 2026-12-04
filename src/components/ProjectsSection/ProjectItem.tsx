@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import { FaGithub } from 'react-icons/fa';
 import { useLang } from '../../providers/LangPreference';
 import type { ProjectData, ToolImage } from '../../types/portfolio';
