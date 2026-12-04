@@ -1,11 +1,13 @@
 import React from 'react';
-import { TimeZoneContext } from '../../providers/UserTimeZone';
+import { useTimeZone } from '../../providers/UserTimeZone';
+import type { TimeOfDay } from '../../types/preferences';
 import styles from './index.module.scss';
 
+/** Renders a top gradient bar styled according to the user's local time of day. */
 function TopGradient() {
-    const { userHours } = React.useContext(TimeZoneContext);
-    const [userTime, setUserTime] = React.useState(null);
- 
+    const { userHours } = useTimeZone();
+    const [userTime, setUserTime] = React.useState<TimeOfDay | null>(null);
+
     React.useEffect(() => {
         if (userHours >= 4 && userHours < 12) {
             setUserTime('morning');
@@ -17,7 +19,7 @@ function TopGradient() {
     }, [userHours]);
 
     return (
-        <span data-time={ userTime } className={styles.containerGradient}></span>
+        <span data-time={userTime ?? undefined} className={styles.containerGradient}></span>
     );
 }
 
