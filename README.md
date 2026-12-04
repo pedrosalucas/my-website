@@ -16,7 +16,7 @@ Página única (Single Page) desenvolvida para apresentar minha trajetória prof
 
 > **JavaScript & TypeScript:** O projeto foi desenvolvido inicialmente utilizando **JavaScript (ES6+)** e está em processo de migração para **TypeScript** com o objetivo de adicionar tipagem estática, prevenir erros em tempo de desenvolvimento e facilitar a manutenção do código.
 
-![Diagrama da migração de JavaScript para TypeScript](src/assets/images/js-to-ts-migration.png)
+<img src="src/assets/images/js-to-ts-migration.png" alt="Diagrama da migração de JavaScript para TypeScript" width="500" />
 
 ---
 
