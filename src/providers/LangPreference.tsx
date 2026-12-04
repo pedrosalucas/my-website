@@ -36,24 +36,24 @@ export function useLang(): LangContextValue {
 
 /** Manages and persists the application's active language preference. */
 export const LangPreference = ({ children }: LangPreferenceProps) => {
-    const [messagesLang, setMessagesLang] = React.useState<Language>('en-us');
+    const [messagesLang, setMessagesLangState] = React.useState<Language>('en-us');
 
     React.useEffect(() => {
         const storageLang = localStorage.getItem('language');
-        if (!isLanguage(storageLang)) {
-            localStorage.setItem('language', 'en-us');
+        if (isLanguage(storageLang)) {
+            setMessagesLangState(storageLang);
         } else {
-            setMessagesLang(storageLang);
+            localStorage.setItem('language', 'en-us');
         }
     }, []);
 
-    React.useEffect(() => {
-        if (messagesLang === 'pt-br') {
-            localStorage.setItem('language', 'pt-br');
-        } else {
-            localStorage.setItem('language', 'en-us');
-        }
-    }, [messagesLang]);
+    const setMessagesLang: React.Dispatch<React.SetStateAction<Language>> = React.useCallback((value) => {
+        setMessagesLangState((prev) => {
+            const next = typeof value === 'function' ? value(prev) : value;
+            localStorage.setItem('language', next);
+            return next;
+        });
+    }, []);
 
     return (
         <LangContext.Provider value={{ messages: messagesData[messagesLang], messagesLang, setMessagesLang }}>
