@@ -9,12 +9,12 @@ Página única (Single Page) desenvolvida para apresentar minha trajetória prof
 ## Tecnologias e Ferramentas
 
 - **Next.js:** Framework baseado em **React** utilizado para estruturar a interface em componentes reutilizáveis, oferecendo renderização otimizada, carregamento eficiente de recursos e suporte nativo para melhor desempenho e SEO.
-- **JavaScript (ES6+):** Linguagem base utilizada na lógica da aplicação, manipulação de estados, interatividade e renderização dinâmica dos componentes.
+- **TypeScript:** Linguagem principal do projeto, utilizada na lógica da aplicação, tipagem de dados, gerenciamento de estado e renderização dinâmica dos componentes.
 - **Sass (SCSS Modules):** Pré-processador CSS utilizado para criar estilos modulares com escopo local, aproveitando recursos como variáveis, aninhamento e mixins para estruturar layouts responsivos e temas.
 - **React Icons:** Biblioteca de ícones utilizada na interface e nos links sociais.
 - **Git & GitHub:** Controle de versão e hospedagem do repositório.
 
-> **JavaScript & TypeScript:** O projeto foi desenvolvido inicialmente utilizando **JavaScript (ES6+)** e está em processo de migração para **TypeScript** com o objetivo de adicionar tipagem estática, prevenir erros em tempo de desenvolvimento e facilitar a manutenção do código.
+> **JavaScript → TypeScript:** O projeto foi desenvolvido inicialmente em **JavaScript (ES6+)** e foi migrado para **TypeScript** com o objetivo de adicionar tipagem estática, prevenir erros em tempo de desenvolvimento e facilitar a manutenção do código.
 
 <img src="src/assets/images/js-to-ts-migration.png" alt="Diagrama da migração de JavaScript para TypeScript" width="500" />
 
